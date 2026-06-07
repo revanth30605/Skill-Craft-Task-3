@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Task 03 — Product Roadmap | SkillCraft PM</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d1117; --surface: #161b22; --surface2: #21262d;
+    --red: #e5383b; --teal: #00b4d8; --gold: #f4a261; --green: #2ec4b6; --purple: #9d4edd;
+    --text: #e6edf3; --muted: #8b949e; --border: #30363d;
+    --m1: #00b4d8; --m2: #9d4edd; --m3: #2ec4b6;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: var(--bg); color: var(--text); font-family: 'DM Sans', sans-serif; min-height: 100vh; padding: 40px 20px; max-width: 1200px; margin: 0 auto; }
+  .header { text-align: center; margin-bottom: 48px; padding: 40px; border: 1px solid var(--border); background: var(--surface); position: relative; }
+  .header::before { content: 'TASK 03'; position: absolute; top: -14px; left: 50%; transform: translateX(-50%); background: var(--teal); color: #0d1117; font-family: 'Syne', sans-serif; font-weight: 800; font-size: 11px; letter-spacing: 3px; padding: 4px 20px; }
+  .header h1 { font-family: 'Syne', sans-serif; font-size: clamp(2rem,5vw,3.2rem); font-weight: 800; line-height: 1.1; }
+  .header h1 span { color: var(--teal); }
+  .header p { color: var(--muted); margin-top: 10px; }
+  .section-title { font-family: 'Syne', sans-serif; font-size: 0.8rem; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--teal); margin-bottom: 20px; display: flex; align-items: center; gap: 12px; }
+  .section-title::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+  /* MONTH COLUMNS */
+  .roadmap-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-bottom: 40px; }
+  .month-col { background: var(--surface); border: 1px solid var(--border); overflow: hidden; }
+  .month-header { padding: 16px 20px; display: flex; align-items: center; justify-content: space-between; border-bottom: 2px solid; }
+  .month-header.m1 { border-color: var(--m1); background: #0a1520; }
+  .month-header.m2 { border-color: var(--m2); background: #160a20; }
+  .month-header.m3 { border-color: var(--m3); background: #0a1a18; }
+  .month-title { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.85rem; letter-spacing: 2px; text-transform: uppercase; }
+  .month-header.m1 .month-title { color: var(--m1); }
+  .month-header.m2 .month-title { color: var(--m2); }
+  .month-header.m3 .month-title { color: var(--m3); }
+  .month-badge { font-size: 0.7rem; background: var(--surface2); color: var(--muted); padding: 3px 8px; border-radius: 2px; }
+  .month-body { padding: 16px; }
+  .feature-item { background: var(--surface2); border: 1px solid var(--border); padding: 14px 16px; margin-bottom: 10px; position: relative; overflow: hidden; }
+  .feature-item::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; }
+  .feature-item.must::before { background: var(--red); }
+  .feature-item.should::before { background: var(--gold); }
+  .feature-item.could::before { background: var(--green); }
+  .feature-item.wont::before { background: var(--muted); }
+  .feature-name { font-size: 0.9rem; font-weight: 500; margin-bottom: 6px; }
+  .feature-meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .moscow-tag { font-size: 0.68rem; font-weight: 700; letter-spacing: 1px; padding: 2px 8px; border-radius: 2px; }
+  .moscow-tag.must { background: #2a0a0a; color: var(--red); border: 1px solid #4a1a1a; }
+  .moscow-tag.should { background: #1a180a; color: var(--gold); border: 1px solid #3a320a; }
+  .moscow-tag.could { background: #0a1a15; color: var(--green); border: 1px solid #1a3a2a; }
+  .moscow-tag.wont { background: var(--surface); color: var(--muted); border: 1px solid var(--border); }
+  .effort-tag { font-size: 0.68rem; color: var(--muted); background: var(--surface); border: 1px solid var(--border); padding: 2px 8px; border-radius: 2px; }
+
+  /* MILESTONE TIMELINE */
+  .timeline { position: relative; padding: 10px 0; margin-bottom: 40px; }
+  .timeline::before { content: ''; position: absolute; left: 120px; top: 0; bottom: 0; width: 1px; background: var(--border); }
+  .milestone { display: flex; gap: 24px; margin-bottom: 32px; align-items: flex-start; }
+  .ms-date { width: 100px; text-align: right; flex-shrink: 0; }
+  .ms-date-label { font-size: 0.75rem; letter-spacing: 1px; color: var(--muted); }
+  .ms-date-week { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.9rem; }
+  .ms-dot-wrap { flex-shrink: 0; display: flex; flex-direction: column; align-items: center; padding-top: 4px; }
+  .ms-dot { width: 14px; height: 14px; border-radius: 50%; border: 2px solid; background: var(--bg); flex-shrink: 0; }
+  .ms-dot.m1 { border-color: var(--m1); box-shadow: 0 0 8px var(--m1); }
+  .ms-dot.m2 { border-color: var(--m2); box-shadow: 0 0 8px var(--m2); }
+  .ms-dot.m3 { border-color: var(--m3); box-shadow: 0 0 8px var(--m3); }
+  .ms-content { flex: 1; background: var(--surface); border: 1px solid var(--border); padding: 18px 20px; }
+  .ms-title { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1rem; margin-bottom: 6px; }
+  .ms-desc { font-size: 0.88rem; color: var(--muted); line-height: 1.6; }
+
+  /* MOSCOW LEGEND */
+  .legend { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 36px; }
+  .legend-item { display: flex; align-items: center; gap: 8px; font-size: 0.8rem; color: var(--muted); }
+  .legend-dot { width: 8px; height: 8px; border-radius: 2px; flex-shrink: 0; }
+
+  @media(max-width:768px){ .roadmap-grid { grid-template-columns:1fr; } .timeline::before { left: 80px; } .ms-date { width: 70px; } }
+</style>
+</head>
+<body>
+<div class="header">
+  <h1>Product Roadmap<br><span>Development</span></h1>
+  <p>Feature: Spotify HiFi Audio — 3-Month Launch Plan | MoSCoW Prioritized</p>
+</div>
+
+<div class="section-title">MoSCoW Priority Legend</div>
+<div class="legend">
+  <div class="legend-item"><div class="legend-dot" style="background:var(--red)"></div>Must Have — Non-negotiable for launch</div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--gold)"></div>Should Have — High value, include if possible</div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--green)"></div>Could Have — Nice to have, lower priority</div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--muted)"></div>Won't Have — Out of scope for this release</div>
+</div>
+
+<div class="section-title">3-Month Roadmap</div>
+<div class="roadmap-grid">
+  <div class="month-col">
+    <div class="month-header m1">
+      <span class="month-title">Month 1 — Foundation</span>
+      <span class="month-badge">Jul 2025</span>
+    </div>
+    <div class="month-body">
+      <div class="feature-item must">
+        <div class="feature-name">HiFi Backend Infrastructure</div>
+        <div class="feature-meta"><span class="moscow-tag must">MUST</span><span class="effort-tag">L — 3 weeks</span></div>
+      </div>
+      <div class="feature-item must">
+        <div class="feature-name">FLAC/ALAC Codec Integration</div>
+        <div class="feature-meta"><span class="moscow-tag must">MUST</span><span class="effort-tag">L — 2 weeks</span></div>
+      </div>
+      <div class="feature-item must">
+        <div class="feature-name">HiFi Tier Subscription Flow</div>
+        <div class="feature-meta"><span class="moscow-tag must">MUST</span><span class="effort-tag">M — 1 week</span></div>
+      </div>
+      <div class="feature-item should">
+        <div class="feature-name">Audio Quality Settings UI</div>
+        <div class="feature-meta"><span class="moscow-tag should">SHOULD</span><span class="effort-tag">S — 1 week</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="month-col">
+    <div class="month-header m2">
+      <span class="month-title">Month 2 — Feature Build</span>
+      <span class="month-badge">Aug 2025</span>
+    </div>
+    <div class="month-body">
+      <div class="feature-item must">
+        <div class="feature-name">iOS & Android HiFi Playback</div>
+        <div class="feature-meta"><span class="moscow-tag must">MUST</span><span class="effort-tag">L — 3 weeks</span></div>
+      </div>
+      <div class="feature-item should">
+        <div class="feature-name">HiFi Badge on Track Listings</div>
+        <div class="feature-meta"><span class="moscow-tag should">SHOULD</span><span class="effort-tag">S — 3 days</span></div>
+      </div>
+      <div class="feature-item should">
+        <div class="feature-name">Bitrate Indicator in Now Playing</div>
+        <div class="feature-meta"><span class="moscow-tag should">SHOULD</span><span class="effort-tag">S — 3 days</span></div>
+      </div>
+      <div class="feature-item could">
+        <div class="feature-name">Equalizer for HiFi Users</div>
+        <div class="feature-meta"><span class="moscow-tag could">COULD</span><span class="effort-tag">M — 1 week</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="month-col">
+    <div class="month-header m3">
+      <span class="month-title">Month 3 — Launch & Polish</span>
+      <span class="month-badge">Sep 2025</span>
+    </div>
+    <div class="month-body">
+      <div class="feature-item must">
+        <div class="feature-name">Beta Testing & QA</div>
+        <div class="feature-meta"><span class="moscow-tag must">MUST</span><span class="effort-tag">M — 2 weeks</span></div>
+      </div>
+      <div class="feature-item must">
+        <div class="feature-name">Performance Optimization</div>
+        <div class="feature-meta"><span class="moscow-tag must">MUST</span><span class="effort-tag">M — 1 week</span></div>
+      </div>
+      <div class="feature-item should">
+        <div class="feature-name">In-App Upgrade Prompts</div>
+        <div class="feature-meta"><span class="moscow-tag should">SHOULD</span><span class="effort-tag">S — 4 days</span></div>
+      </div>
+      <div class="feature-item could">
+        <div class="feature-name">HiFi Playlist Collections</div>
+        <div class="feature-meta"><span class="moscow-tag could">COULD</span><span class="effort-tag">M — 1 week</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section-title">Key Milestones</div>
+<div class="timeline">
+  <div class="milestone">
+    <div class="ms-date"><div class="ms-date-label">Month 1</div><div class="ms-date-week" style="color:var(--m1)">Week 2</div></div>
+    <div class="ms-dot-wrap"><div class="ms-dot m1"></div></div>
+    <div class="ms-content">
+      <div class="ms-title">🏗️ Infrastructure Complete</div>
+      <div class="ms-desc">Backend HiFi audio pipeline, CDN configuration, and FLAC streaming architecture fully deployed and tested in staging environment.</div>
+    </div>
+  </div>
+  <div class="milestone">
+    <div class="ms-date"><div class="ms-date-label">Month 1</div><div class="ms-date-week" style="color:var(--m1)">Week 4</div></div>
+    <div class="ms-dot-wrap"><div class="ms-dot m1"></div></div>
+    <div class="ms-content">
+      <div class="ms-title">💳 Subscription Tier Live</div>
+      <div class="ms-desc">HiFi pricing tier available internally. Payment flows, upgrade prompts, and account management updated to support the new tier.</div>
+    </div>
+  </div>
+  <div class="milestone">
+    <div class="ms-date"><div class="ms-date-label">Month 2</div><div class="ms-date-week" style="color:var(--m2)">Week 6</div></div>
+    <div class="ms-dot-wrap"><div class="ms-dot m2"></div></div>
+    <div class="ms-content">
+      <div class="ms-title">📱 Mobile Apps Feature-Complete</div>
+      <div class="ms-desc">iOS and Android apps fully support HiFi playback with quality selector UI, bitrate display, and HiFi track badges in the library.</div>
+    </div>
+  </div>
+  <div class="milestone">
+    <div class="ms-date"><div class="ms-date-label">Month 3</div><div class="ms-date-week" style="color:var(--m3)">Week 10</div></div>
+    <div class="ms-dot-wrap"><div class="ms-dot m3"></div></div>
+    <div class="ms-content">
+      <div class="ms-title">🧪 Closed Beta Launch</div>
+      <div class="ms-desc">1,000 power-user beta testers onboarded. Feedback loops established. Performance and audio quality validated across device types.</div>
+    </div>
+  </div>
+  <div class="milestone">
+    <div class="ms-date"><div class="ms-date-label">Month 3</div><div class="ms-date-week" style="color:var(--m3)">Week 12</div></div>
+    <div class="ms-dot-wrap"><div class="ms-dot m3"></div></div>
+    <div class="ms-content">
+      <div class="ms-title">🚀 Public Launch — Spotify HiFi</div>
+      <div class="ms-desc">Global rollout of Spotify HiFi to all markets. Press coverage coordinated. In-app upsell messaging activated for existing Premium users.</div>
+    </div>
+  </div>
+</div>
+</body>
+</html>
